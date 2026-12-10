@@ -58,12 +58,23 @@ import { environment } from "@/helpers/getEnvironmentVars.ts";
 import Terms from "@/components/register/SignInFlow/Terms.tsx";
 import DefaultSEO from "./components/seo/DefaultSEO";
 
+// Injected by vite.config.ts from the SENTRY_RELEASE build environment so
+// every event from this build carries the same release that its source maps
+// were uploaded under. Empty string (upload settings left blank) → undefined.
+declare const __POLYLINK_BUILD_RELEASE__: string | undefined;
+const buildRelease =
+  typeof __POLYLINK_BUILD_RELEASE__ === "string" &&
+  __POLYLINK_BUILD_RELEASE__.length > 0
+    ? __POLYLINK_BUILD_RELEASE__
+    : undefined;
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let ErrorPageChosen: React.ComponentType<any> = ErrorPage;
 let routerChosen: typeof createBrowserRouter = createBrowserRouter;
 if (environment === "production") {
   Sentry.init({
     dsn: "https://24a74de9a44215714cb50584c4dee9f6@o4508270569259008.ingest.us.sentry.io/4508270642528256",
+    release: buildRelease,
     integrations: [
       Sentry.reactRouterV6BrowserTracingIntegration({
         useEffect: useEffect,

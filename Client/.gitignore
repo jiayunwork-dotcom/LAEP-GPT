@@ -27,5 +27,11 @@ dist-ssr
 
 dist
 
+# Maintainer-only build reports and relocated Sentry source maps
+# (never published; only Client/dist is deployed)
+/stats.html
+/reports/
+/.sentry/
+
 # Testing
 /coverage
